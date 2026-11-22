@@ -131,8 +131,8 @@ An application that does not register `Omnimeet\Bridge\Symfony\OmnimeetBundle` k
 room: `DependencyInjection\Compiler\VisioGatewayPass` makes the registry with the direct gateway
 alone, its relay read from `office.visio.{turn_secret, turn_urls, stun_urls, turn_ttl}` - the
 former place of these options, still read for this version (a deprecation notice says where they
-go). `Base\Office\Visio\TurnCredentials` and `Base\Office\Visio\Signaling` remain as deprecated
-names for `Omnimeet\Direct\TurnCredentials` and `Omnimeet\Direct\Signaling`.
+go). Without omnimeet/direct (suggested) the registry made there is empty: no gateway, and a room
+says the call is unavailable.
 
 ## Migration
 

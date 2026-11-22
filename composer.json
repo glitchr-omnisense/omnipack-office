@@ -27,11 +27,9 @@
         "doctrine/orm": "^2.15|^3.0",
         "doctrine/doctrine-bundle": "^2.11|^3.0",
         "symfony/doctrine-bridge": "^6.4|^7.0|^8.0",
-        "omnibridge/doctrine": "^3.0|^4.0",
         "omnibridge/symfony": "^3.0",
         "omnisense/omnibase": "^7.0",
         "league/flysystem": "^3.0",
-        "omnimeet/direct": "^1.0",
         "omnisense/omnimeet": "^1.0",
         "symfony/config": "^6.4|^7.0|^8.0",
         "symfony/console": "^6.4|^7.0|^8.0",
@@ -44,7 +42,9 @@
         "symfony/translation": "^7.3|^8.0"
     },
     "require-dev": {
+        "omnibridge/doctrine": "^3.0|^4.0",
         "omnibridge/eloquent": "^2.0",
+        "omnimeet/direct": "^1.0",
         "omnipack/admin": "^2.0",
         "phpunit/phpunit": "^10.5|^11.0|^12.0"
     },
@@ -52,6 +52,8 @@
         "omnibase/office": "self.version"
     },
     "suggest": {
+        "omnimeet/direct": "^1.0: video calls from browser to browser, their handshake relayed by the site (the default gateway, office.visio.gateway: direct); without it, or another omnimeet gateway, the video rooms say the call is unavailable",
+        "omnibridge/doctrine": "^3.0|^4.0: the persistence on Doctrine ORM (or omnibridge/eloquent): the bundle names neither",
         "omnimeet/jitsi": "Video calls on a Jitsi Meet instance instead of from browser to browser: several people, an embedded frame (office.visio.gateway)",
         "omnipack/admin": "The back office: the agenda per member, the CRUD screens, the dashboard widgets, the access log",
         "omnisense/omnistate": "A member read from their professional register (RPPS, later the CNB) through ProfessionalRegistryInterface",
@@ -69,7 +71,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "2.x-dev"
+            "dev-main": "3.x-dev"
         }
     },
     "config": {

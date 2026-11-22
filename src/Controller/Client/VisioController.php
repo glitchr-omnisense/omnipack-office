@@ -42,9 +42,10 @@ class VisioController extends AbstractController
     public function __construct(
         private readonly RoomRepository $rooms,
         private readonly Rooms $service,
-        private readonly Signaling $signaling,
         private readonly TranslatorInterface $translator,
         private readonly ?LoggerInterface $logger = null,
+        // omnimeet/direct's handshake: null when that package is not installed (config/services.php)
+        private readonly ?Signaling $signaling = null,
     ) {
     }
 
@@ -123,7 +124,7 @@ class VisioController extends AbstractController
         $room = $this->find($token);
         $data = json_decode($request->getContent(), true);
         // The handshake is relayed for a call from browser to browser only: another gateway's goes through its provider.
-        if (!\is_array($data) || !isset($data['type']) || !$this->service->isDirect($room)) {
+        if (null === $this->signaling || !\is_array($data) || !isset($data['type']) || !$this->service->isDirect($room)) {
             return $this->json(['error' => 'bad_request'], 400);
         }
         try {
@@ -152,7 +153,7 @@ class VisioController extends AbstractController
         $this->service->heartbeat($room, $user);
 
         return $this->json([
-            'signals' => $this->service->isDirect($room) ? $this->signaling->receive($this->service->reference($room), Rooms::participantId($user), $request->query->getInt('after')) : [],
+            'signals' => null !== $this->signaling && $this->service->isDirect($room) ? $this->signaling->receive($this->service->reference($room), Rooms::participantId($user), $request->query->getInt('after')) : [],
             'host' => $room->isHostPresent(),
             'guest' => $room->isGuestPresent(),
             'open' => $room->isOpen(),

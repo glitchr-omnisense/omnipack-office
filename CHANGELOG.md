@@ -1,5 +1,32 @@
 # Changelog
 
+## 3.0.0
+
+The bundle presumes no provider: omnimeet/direct, the default video gateway, and omnibridge/doctrine, the
+persistence bridge, are suggested.
+
+### Changed
+
+- `omnimeet/direct` and `omnibridge/doctrine` move from `require` to `suggest` (and `require-dev`);
+  `omnisense/omnimeet`, the family core, stays required. Without omnimeet/direct the bundle boots:
+  `Omnimeet\Direct\Signaling` and the handshake's store are not registered, `VisioGatewayPass` makes an empty
+  registry, the omnimeet bundle is not given a "direct" gateway, a room is not opened on the missing default
+  gateway, its page says the call is unavailable and the handshake endpoints answer 400;
+  `Visio\Gateways::turn()` returns null.
+- `Repository\Visio\SignalRepository` no longer implements `Omnimeet\Direct\SignalStoreInterface`: omnimeet/direct
+  reads it through `Visio\SignalStore` (internal), registered when that package is installed.
+- `Controller\Client\VisioController`'s `Signaling` argument is the last one, nullable.
+
+### Removed
+
+- `Base\Office\Visio\Signaling` and `Base\Office\Visio\TurnCredentials`, deprecated since 1.1 (use
+  `Omnimeet\Direct\Signaling` with `Rooms::participantId()`, and `Visio\Gateways::turn()`), and
+  `Visio\Gateways::formerTurnCredentials()`.
+
+### Added
+
+- `tests/Kernel/WithoutSuggestedPackagesTest`: the bundle boots with its core only (the gateways hidden).
+
 ## 2.0.1
 
 - omnibridge/doctrine `^3.0|^4.0`: the bundle runs on omnibridge/doctrine 4.0 (dates read as `\DateTimeImmutable` in UTC) as on 3.x.

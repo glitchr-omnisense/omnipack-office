@@ -15,12 +15,19 @@ use Symfony\Component\DependencyInjection\Reference;
  * registry is made here with the direct gateway alone, its relay read from
  * office.visio's own keys - what the bundle did before the family existed.
  * Any other gateway is declared under omnimeet.gateways, with the bundle.
+ * Without omnimeet/direct the registry made here is empty.
  */
 final class VisioGatewayPass implements CompilerPassInterface
 {
     public function process(ContainerBuilder $container): void
     {
         if ($container->has(Registry::class)) {
+            return;
+        }
+        if (!class_exists(DirectGatewayFactory::class)) {
+            // omnimeet/direct is suggested: without it and without omnimeet's bundle, no gateway - the rooms say so.
+            $container->register(Registry::class, Registry::class)->setArguments([[], []]);
+
             return;
         }
         $container->register(DirectGatewayFactory::class, DirectGatewayFactory::class)

@@ -12,18 +12,19 @@ use Base\Office\Entity\Visio\Room;
 use Base\Office\Entity\Visio\Signal;
 use Base\Database\Repository\Finders;
 use Omnimeet\Direct\Signal as Message;
-use Omnimeet\Direct\SignalStoreInterface;
 use Base\Database\Repository\ServiceEntityRepository;
 
 /**
  * The handshake's storage: omnimeet/direct's rules (Omnimeet\Direct\Signaling)
  * keep their messages here, as Signal rows - a room named by its reference
  * on the gateway, a participant by "u<id>" (Base\Office\Visio\Rooms::participantId()).
+ * omnimeet/direct reads it through Base\Office\Visio\SignalStore, registered when
+ * that package is installed: read() returns its messages (Omnimeet\Direct\Signal).
  *
  * @method Signal|null find($id, $lockMode = null, $lockVersion = null)
  * @method Signal[]    findBy(array $criteria, ?array $orderBy = null, $limit = null, $offset = null)
  */
-class SignalRepository extends ServiceEntityRepository implements SignalStoreInterface
+class SignalRepository extends ServiceEntityRepository
 {
     /** @var array<string, int> the rooms' ids by reference: they never change */
     private array $rooms = [];

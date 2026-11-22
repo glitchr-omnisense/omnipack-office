@@ -191,6 +191,11 @@ class Rooms
     private function openOnGateway(Room $room): bool
     {
         $name = $this->gateways->name();
+        if ('direct' === $name && !class_exists('Omnimeet\\Direct\\DirectGatewayFactory') && null === $this->gateways->factory($name)) {
+            // The default gateway's package is not installed (omnimeet/direct is suggested): the room waits for a
+            // gateway, access() says the call is unavailable. Any other gateway missing is a configuration error, said.
+            return false;
+        }
         if ($room->isOpenedOnGateway() && $this->gateways->has($room->getGateway())) {
             $entered = null !== $room->getHostSeenAt() || null !== $room->getGuestSeenAt() || null !== $room->getConnectedAt() || null !== $room->getEndedAt();
             if ($entered || $room->getGateway() === $name) {

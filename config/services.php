@@ -3,10 +3,9 @@
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
 use Base\Office\Compliance\ComplianceCheckInterface;
-use Base\Office\Repository\Visio\SignalRepository;
+use Base\Office\Controller\Client\VisioController;
 use Base\Office\Share\AudienceResolverInterface;
-use Base\Office\Visio\Gateways;
-use Base\Office\Visio\TurnCredentials;
+use Base\Office\Visio\SignalStore;
 use Omnimeet\Direct\Signaling;
 use Omnimeet\Direct\SignalStoreInterface;
 
@@ -40,17 +39,25 @@ return function (ContainerConfigurator $configurator, \Symfony\Component\Depende
             $src.'/Admin/',
             $src.'/Compliance/ComplianceResult.php',
             $src.'/OfficeBundle.php',
+            $src.'/Visio/SignalStore.php',
         ]);
 
     $services->load('Base\\Office\\Controller\\Client\\', $src.'/Controller/Client/')
         ->tag('controller.service_arguments');
 
-    // The video room on omnisense/omnimeet: the handshake of omnimeet/direct kept in the Signal rows (its factory, built
-    // by Omnimeet\Bridge\Symfony\OmnimeetBundle or by VisioGatewayPass, asks for this store), and its rules on them.
-    $services->alias(SignalStoreInterface::class, SignalRepository::class);
-    $services->set(Signaling::class)->args([service(SignalRepository::class)]);
-    // The relay's credentials under their former name, for one version.
-    $services->set(TurnCredentials::class)->factory([service(Gateways::class), 'formerTurnCredentials']);
+    // The video room on omnisense/omnimeet: the handshake of omnimeet/direct (suggested) kept in the Signal rows (its
+    // factory, built by Omnimeet\Bridge\Symfony\OmnimeetBundle or by VisioGatewayPass, asks for this store), and its
+    // rules on them. Without that package no direct gateway, and the room's handshake endpoints refuse.
+    if (interface_exists(SignalStoreInterface::class)) {
+        $services->set(SignalStore::class);
+        $services->alias(SignalStoreInterface::class, SignalStore::class);
+        $services->set(Signaling::class)->args([service(SignalStore::class)]);
+        $services->get(VisioController::class)->arg('$signaling', service(Signaling::class));
+    } else {
+        // Symfony keeps an excluded file as an abstract definition (tag container.excluded), whose class a compiler
+        // pass may load: this one cannot be, its interface is omnimeet/direct's.
+        $services->remove(SignalStore::class);
+    }
 
     if (class_exists('Base\\Admin\\Controller\\AbstractCrudController')) {
         $services->load('Base\\Office\\Controller\\Admin\\', $src.'/Controller/Admin/')

@@ -8,11 +8,20 @@ order: 1
 ## Installation
 
 ```sh
-composer require omnipack/office
+composer require omnipack/office omnimeet/direct omnibridge/doctrine
 ```
 
-It brings [`omnisense/omnimeet`](https://github.com/glitchr-omnisense/omnimeet) and `omnimeet/direct`,
-which carry the video calls ([Visio](visio.md)).
+Required: omnisense/omnibase, omnibridge/symfony and [`omnisense/omnimeet`](https://github.com/glitchr-omnisense/omnimeet),
+the family core of the video calls. The rest is optional and switches on only where it is installed:
+
+| Package | What it brings | Without it |
+| --- | --- | --- |
+| omnimeet/direct | the default video gateway, from browser to browser ([Visio](visio.md)) | no direct gateway: `Omnimeet\Direct\Signaling` and its store are not registered, the handshake endpoints answer 400, a room page says the call is unavailable (unless another gateway is configured, e.g. omnimeet/jitsi) |
+| omnimeet/jitsi | rooms on a Jitsi Meet instance | no Jitsi gateway |
+| omnibridge/doctrine or omnibridge/eloquent | the persistence engine | the site picks one; the bundle names neither |
+| omnipack/admin | the back office | no agenda, CRUD screens or widgets |
+| omnisense/omnistate | a member read from their professional register | no register lookup |
+| omnipack/mailbox | messages to the office, attachments kept in the vault | no messages |
 
 ```php
 // config/bundles.php

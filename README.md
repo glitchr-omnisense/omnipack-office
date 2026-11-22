@@ -13,10 +13,14 @@ lawyer's office - on [omnisense/omnibase](https://github.com/glitchr-omnisense/o
 Nothing here knows health, law or payment. A regime puts its trade on top: `omnipack/health` does.
 
 ```sh
-composer require omnipack/office
+composer require omnipack/office omnimeet/direct omnibridge/doctrine
 ```
 
-Stable releases follow semantic versioning: this installs the latest 2.x, with omnisense/omnibase 7.0 or later
+omnimeet/direct (the default video gateway) and the persistence bridge are suggested, not required: without
+omnimeet/direct the bundle boots and a video room says the call is unavailable, unless another omnimeet gateway
+is configured. The optional packages: [docs/index.md](docs/index.md#installation).
+
+Stable releases follow semantic versioning: this installs the latest 3.x, with omnisense/omnibase 7.0 or later
 on Symfony (omnibridge/symfony) and Doctrine ORM (DoctrineBundle). No `minimum-stability` setting is needed.
 
 Under Symfony, register the bundle and its pages, then create its tables:

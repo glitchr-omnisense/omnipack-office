@@ -53,7 +53,7 @@ class OfficeExtension extends AbstractBaseExtension implements PrependExtensionI
     {
         // The gateway rooms open on by default: "direct", declared under omnimeet.gateways for the application - under
         // whatever it declares itself, which wins - with the relay's options still written under office.visio.
-        if ($container->hasExtension('omnimeet')) {
+        if ($container->hasExtension('omnimeet') && class_exists('Omnimeet\\Direct\\DirectGatewayFactory')) {
             $container->prependExtensionConfig('omnimeet', ['gateways' => ['direct' => ['factory' => 'direct', 'options' => self::visioAliases($container->getExtensionConfig('office'))['options']]]]);
         }
 

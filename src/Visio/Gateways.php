@@ -2,7 +2,6 @@
 
 namespace Base\Office\Visio;
 
-use Base\Office\Visio\TurnCredentials as TurnCredentialsAlias;
 use Omnimeet\Direct\TurnCredentials;
 use Omnimeet\Exception\InvalidConfigException;
 use Omnimeet\GatewayInterface;
@@ -56,21 +55,11 @@ class Gateways
         return 'direct' === $this->factory($name);
     }
 
-    /** The relay of a direct gateway, as it is configured; null for any other. */
+    /** The relay of a direct gateway, as it is configured; null for any other, or without omnimeet/direct. */
     public function turn(?string $name = null): ?TurnCredentials
     {
         $name ??= $this->default;
 
-        return $this->isDirect($name) ? TurnCredentials::fromOptions($this->registry->options($name)) : null;
-    }
-
-    /**
-     * @internal the service behind Base\Office\Visio\TurnCredentials, the relay's former name
-     *
-     * @deprecated since omnibase/office 1.1: use turn()
-     */
-    public function formerTurnCredentials(): TurnCredentialsAlias
-    {
-        return TurnCredentialsAlias::fromOptions($this->isDirect() ? $this->registry->options($this->default) : []);
+        return class_exists(TurnCredentials::class) && $this->isDirect($name) ? TurnCredentials::fromOptions($this->registry->options($name)) : null;
     }
 }
