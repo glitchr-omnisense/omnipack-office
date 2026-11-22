@@ -83,7 +83,7 @@ Santé for health).
 | `DocumentEvent::DEPOSITED` | `office.document.deposited` | the document, whether to notify | `ShareMailer` |
 | `DocumentEvent::REVOKED` | `office.document.revoked` | the document | |
 
-A regime adds its listeners at a higher priority (omnibase/health names the
+A regime adds its listeners at a higher priority (omnipack/health names the
 appointment after the patient's profile on `BOOKED` and `REQUESTED`).
 
 ## Commands
@@ -112,4 +112,4 @@ appointment after the patient's profile on `BOOKED` and `REQUESTED`).
 | `office.beneficiary_provider` (`Booking\BeneficiaryProviderInterface`) | whom a client books for besides themselves |
 | `Share\AudienceResolverInterface` | who of the practice reads a document, asked by `DocumentVoter` ([Share](share.md#who-may-read)) |
 | `ComplianceCheckInterface` | a regime's own checks on the compliance tile (`office_compliance()`) |
-| `OfficeLegalSection` | the practice's legal settings on omnibase/admin's settings page |
+| `OfficeLegalSection` | the practice's legal settings on omnipack/admin's settings page |

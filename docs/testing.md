@@ -17,7 +17,7 @@ Inside a host application:
 php vendor/bin/phpunit -c vendor/omnibase/office/phpunit.xml.dist
 ```
 
-omnisense/omnibase-harness installs neither omnibase/office nor
+omnisense/omnibase-harness installs neither omnipack/office nor
 omnisense/omnimeet. Run there without a kernel, with this checkout and
 omnisense/omnimeet's (core, direct, jitsi) on the autoloader, the suite gives:
 
@@ -31,7 +31,7 @@ OK (61 tests, 190 assertions)
 |---|---|
 | `Booking\SlotFinderTest` | twenty-minute slots; the buffer, and the last slot inside the schedule; an appointment held takes its slot and its buffer; an absence removes what it overlaps; the clients' notice and horizon, not the staff's; a schedule holds only its types and its validity; the two changes of clock |
 | `Booking\AppointmentRequestsTest` | what is offered in request mode and by whom; the form opens on the member named and the only type; who takes the request; the request registered as given; nobody to take it is a booking error |
-| `Controller\CrudRequiredFieldsTest` | omnibase/admin's `CrudFieldsTestCase` on the screens |
+| `Controller\CrudRequiredFieldsTest` | omnipack/admin's `CrudFieldsTestCase` on the screens |
 | `DependencyInjection\VisioGatewayTest` | the former keys read as written, the last file winning; with omnisense/omnimeet's bundle the direct gateway declared under the application's own registry; without it, the registry made here with the direct gateway alone; the bundle's own registry left alone |
 | `DependencyInjection\VocabularyTest` | the presets; a practice's own forms; an unknown preset says which exist; the words handed to the translator; every placeholder of the texts is one of them |
 | `Entity\AreaTest` | the slug from the name; the list edited one a line; paragraphs and public text; members |

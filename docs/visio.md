@@ -113,7 +113,7 @@ buttons, the same waiting room and the same end (`public/js/visio-frame.js`):
 
 - the third party is **named before anything is loaded from it** (`visio.provider.notice`), and
   nothing is loaded before the visitor enters;
-- with [omnibase/consent](https://github.com/glitchr-omnisense/omnibase-consent) on the site, it
+- with [omnipack/consent](https://github.com/glitchr-omnisense/omnipack-consent) on the site, it
   waits for the visitor's yes: the page declares the feature `VISIO` in the consent panel
   (`Consent.use('VISIO', ...)`), and entering is refused until it is on;
 - the response's `Permissions-Policy` lets the provider's origin use the camera and the
@@ -148,5 +148,5 @@ the dashboard widget `office_waiting_room` - whatever the gateway: it is the roo
 ## What it is not
 
 A recording, a group call (the direct gateway takes two), or a teleconsultation solution listed by a
-health authority - a regime says what its trade requires (omnibase/health says the built-in video is
+health authority - a regime says what its trade requires (omnipack/health says the built-in video is
 not ANS-listed); such a solution would be one more gateway.

@@ -1,9 +1,19 @@
 {
-    "name": "omnibase/office",
+    "name": "omnipack/office",
     "type": "symfony-bundle",
     "description": "A professional practice on omnibase - the office, its team, its hours and contact (core), appointments by slot or by request (Booking), an encrypted document vault per recipient with its access log (Share), a video room with a waiting room, its calls carried by a omnisense/omnimeet gateway - from browser to browser by default (Visio). Shared by the regulated professions: health, notaries, lawyers.",
-    "keywords": ["symfony", "omnibase", "office", "appointments", "booking", "documents", "encryption", "webrtc", "teleconsultation"],
-    "homepage": "https://github.com/glitchr-omnisense/omnibase-office",
+    "keywords": [
+        "symfony",
+        "omnibase",
+        "office",
+        "appointments",
+        "booking",
+        "documents",
+        "encryption",
+        "webrtc",
+        "teleconsultation"
+    ],
+    "homepage": "https://github.com/glitchr-omnisense/omnipack-office",
     "license": "MIT",
     "authors": [
         {
@@ -35,14 +45,17 @@
     },
     "require-dev": {
         "omnibridge/eloquent": "^2.0",
-        "omnibase/admin": "^2.0",
+        "omnipack/admin": "^2.0",
         "phpunit/phpunit": "^10.5|^11.0|^12.0"
+    },
+    "replace": {
+        "omnibase/office": "self.version"
     },
     "suggest": {
         "omnimeet/jitsi": "Video calls on a Jitsi Meet instance instead of from browser to browser: several people, an embedded frame (office.visio.gateway)",
-        "omnibase/admin": "The back office: the agenda per member, the CRUD screens, the dashboard widgets, the access log",
+        "omnipack/admin": "The back office: the agenda per member, the CRUD screens, the dashboard widgets, the access log",
         "omnisense/omnistate": "A member read from their professional register (RPPS, later the CNB) through ProfessionalRegistryInterface",
-        "omnibase/mailbox": "Messages to the office, with attachments kept in the vault"
+        "omnipack/mailbox": "Messages to the office, with attachments kept in the vault"
     },
     "autoload": {
         "psr-4": {

@@ -10,7 +10,7 @@ order: 40
 Dumped with Symfony's `YamlReferenceDumper` from
 `Base\Office\DependencyInjection\OfficeConfiguration`. The keys are
 explained where they act: the practice's words and templates in
-[omnibase/office](index.md#configuration), the booking in
+[omnipack/office](index.md#configuration), the booking in
 [Booking](booking.md), the vault in [Share](share.md), the video room and its
 gateway in [Visio](visio.md).
 

@@ -5,8 +5,8 @@ order: 38
 
 # What a regime builds on
 
-A regime - `omnibase/notary`, `omnibase/lawyer`, `omnibase/health` - is the
-profession's own rules on top of omnibase/office. What two regimes need is
+A regime - `omnibase/notary`, `omnibase/lawyer`, `omnipack/health` - is the
+profession's own rules on top of omnipack/office. What two regimes need is
 written here once; a regime keeps what is its alone (its texts, its
 compliance checks, its table names).
 

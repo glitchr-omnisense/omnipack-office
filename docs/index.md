@@ -1,14 +1,14 @@
 ---
-title: omnibase/office
+title: omnipack/office
 order: 1
 ---
 
-# omnibase/office
+# omnipack/office
 
 ## Installation
 
 ```sh
-composer require omnibase/office
+composer require omnipack/office
 ```
 
 It brings [`omnisense/omnimeet`](https://github.com/glitchr-omnisense/omnimeet) and `omnimeet/direct`,
@@ -25,7 +25,7 @@ Omnimeet\Bridge\Symfony\OmnimeetBundle::class => ['all' => true],   // the video
 office_controller:
     resource: "@OfficeBundle/src/Controller/Client"
     type: attribute
-office_admin_controller:            # the agenda, the documents, the access log (needs omnibase/admin)
+office_admin_controller:            # the agenda, the documents, the access log (needs omnipack/admin)
     resource: "@OfficeBundle/src/Controller/Admin"
     type: attribute
 ```
@@ -164,7 +164,7 @@ attaches the appointments taken for that address before the account existed, and
 lists them. The office's own: the vault's key, the direct video gateway's TURN relay (configured,
 and answering a STUN request), the legal notice's host. A regime adds its trade's.
 
-## Back office (with omnibase/admin)
+## Back office (with omnipack/admin)
 
 CRUD screens for every entity; `/admin/agenda` (see [Booking](booking.md)); `/admin/documents` and
 `/admin/access-log` (see [Share](share.md)); the widgets `office_today`, `office_waiting_room`,
