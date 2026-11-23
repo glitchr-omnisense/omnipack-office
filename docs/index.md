@@ -46,6 +46,11 @@ timezone per visitor, and an appointment must not move with it. In a query, a mo
 `Base\Database\Type\Utc::from($moment)`. (The bundle had its own type of the same name and its own
 `Base\Office\Database\Utc` until omnibase provided them: same name, same column, no migration.)
 
+With omnibridge/eloquent instead of Doctrine, `bin/console omnibridge:schema:create` makes the tables on an empty
+database and `bin/console omnibridge:schema:update --force` brings them up to date after an upgrade. The bundle
+requires no Doctrine package: the persistence is the site's choice (with omnibridge/doctrine, the site requires
+doctrine/orm and doctrine/doctrine-bundle itself).
+
 The master key of the vault, once, in the secrets vault:
 
 ```sh

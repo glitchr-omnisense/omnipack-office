@@ -24,12 +24,10 @@
     "require": {
         "php": "^8.2",
         "ext-sodium": "*",
-        "doctrine/orm": "^2.15|^3.0",
-        "doctrine/doctrine-bundle": "^2.11|^3.0",
-        "symfony/doctrine-bridge": "^6.4|^7.0|^8.0",
-        "omnibridge/symfony": "^3.0",
-        "omnisense/omnibase": "^7.0",
+        "doctrine/collections": "^3.1",
         "league/flysystem": "^3.0",
+        "omnibridge/symfony": "^3.2",
+        "omnisense/omnibase": "^7.2",
         "omnisense/omnimeet": "^1.0",
         "symfony/config": "^6.4|^7.0|^8.0",
         "symfony/console": "^6.4|^7.0|^8.0",
@@ -42,18 +40,26 @@
         "symfony/translation": "^7.3|^8.0"
     },
     "require-dev": {
+        "doctrine/doctrine-bundle": "^2.11|^3.0",
+        "doctrine/orm": "^2.15|^3.0",
+        "league/flysystem-bundle": "^3.0",
         "omnibridge/doctrine": "^3.0|^4.0",
-        "omnibridge/eloquent": "^2.0",
+        "omnibridge/eloquent": "^2.2",
         "omnimeet/direct": "^1.0",
         "omnipack/admin": "^2.0",
-        "phpunit/phpunit": "^10.5|^11.0|^12.0"
+        "phpunit/phpunit": "^10.5|^11.0|^12.0",
+        "symfony/doctrine-bridge": "^6.4|^7.0|^8.0",
+        "symfony/framework-bundle": "^6.4|^7.0|^8.0",
+        "symfony/http-client": "^6.4|^7.0|^8.0",
+        "symfony/twig-bundle": "^6.4|^7.0|^8.0"
     },
     "replace": {
         "omnibase/office": "self.version"
     },
     "suggest": {
         "omnimeet/direct": "^1.0: video calls from browser to browser, their handshake relayed by the site (the default gateway, office.visio.gateway: direct); without it, or another omnimeet gateway, the video rooms say the call is unavailable",
-        "omnibridge/doctrine": "^3.0|^4.0: the persistence on Doctrine ORM (or omnibridge/eloquent): the bundle names neither",
+        "omnibridge/doctrine": "The persistence on Doctrine's ORM (base.persistence: doctrine): the bundle reads and writes through it",
+        "omnibridge/eloquent": "The persistence on Illuminate's database (base.persistence: eloquent): the bundle reads and writes through it",
         "omnimeet/jitsi": "Video calls on a Jitsi Meet instance instead of from browser to browser: several people, an embedded frame (office.visio.gateway)",
         "omnipack/admin": "The back office: the agenda per member, the CRUD screens, the dashboard widgets, the access log",
         "omnisense/omnistate": "A member read from their professional register (RPPS, later the CNB) through ProfessionalRegistryInterface",

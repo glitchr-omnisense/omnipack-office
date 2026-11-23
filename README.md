@@ -20,8 +20,8 @@ omnimeet/direct (the default video gateway) and the persistence bridge are sugge
 omnimeet/direct the bundle boots and a video room says the call is unavailable, unless another omnimeet gateway
 is configured. The optional packages: [docs/index.md](docs/index.md#installation).
 
-Stable releases follow semantic versioning: this installs the latest 3.x, with omnisense/omnibase 7.0 or later
-on Symfony (omnibridge/symfony) and Doctrine ORM (DoctrineBundle). No `minimum-stability` setting is needed.
+Stable releases follow semantic versioning: this installs the latest 3.x, with omnisense/omnibase 7.2 or later
+on Symfony (omnibridge/symfony), with omnibridge/doctrine (Doctrine ORM) or omnibridge/eloquent as the site chooses. No `minimum-stability` setting is needed.
 
 Under Symfony, register the bundle and its pages, then create its tables:
 
@@ -41,6 +41,11 @@ office_controller:
 ```sh
 bin/console make:migration && bin/console doctrine:migrations:migrate
 ```
+
+With omnibridge/eloquent instead of Doctrine, `bin/console omnibridge:schema:create` makes the tables on an empty
+database and `bin/console omnibridge:schema:update --force` brings them up to date after an upgrade. The bundle
+requires no Doctrine package: the persistence is the site's choice (with omnibridge/doctrine, the site requires
+doctrine/orm and doctrine/doctrine-bundle itself).
 
 First use: describe the office in the back office (or as an `Office` entity in your fixtures), then open
 `/rendez-vous/demande`, the appointment request form anyone can send. The vault's master key, the booking and the
