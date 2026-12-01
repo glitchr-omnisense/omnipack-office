@@ -2,7 +2,6 @@
 
 namespace Base\Office\Controller\Admin\Crud;
 
-use Base\Admin\Attribute\AdminAction;
 use Base\Admin\Config\Action;
 use Base\Admin\Config\Actions;
 use Base\Admin\Config\Crud;
@@ -21,8 +20,6 @@ use Base\Field\SlugField;
 use Base\Field\TextField;
 use Base\Field\TextareaField;
 use Base\Office\Service\MemberRegistry;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\Service\Attribute\Required;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -118,25 +115,5 @@ class MemberCrudController extends AbstractCrudController
     public function setRegistry(MemberRegistry $registry): void
     {
         $this->registry = $registry;
-    }
-
-    /** The member read again from their register. */
-    #[AdminAction('/{entityId}/registry')]
-    public function registry(Request $request, string $entityId): Response
-    {
-        /** @var Member $member */
-        $member = $this->findEntity($entityId);
-        try {
-            $professional = $this->registry?->refresh($member);
-            if (null === $professional) {
-                $this->addFlash('warning', $this->translator?->trans(null === $member->getRegistryId() ? 'admin.registry.no_id' : 'admin.registry.unknown', [], 'office') ?? '');
-            } else {
-                $this->addFlash('success', $this->translator?->trans('admin.registry.read', ['name' => $professional->name(), 'profession' => (string) ($professional->profession ?? '')], 'office') ?? '');
-            }
-        } catch (\Throwable $e) {
-            $this->addFlash('danger', $this->translator?->trans('admin.registry.unavailable', ['error' => $e->getMessage()], 'office') ?? $e->getMessage());
-        }
-
-        return $this->redirect((string) ($request->headers->get('referer') ?: $this->generateUrl('admin_crud_members_index')));
     }
 }

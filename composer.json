@@ -46,7 +46,7 @@
         "omnibridge/doctrine": "^3.0|^4.0",
         "omnibridge/eloquent": "^2.2",
         "omnimeet/direct": "^1.0",
-        "omnipack/admin": "^2.0",
+        "omnipack/admin": "^2.2",
         "phpunit/phpunit": "^10.5|^11.0|^12.0",
         "symfony/doctrine-bridge": "^6.4|^7.0|^8.0",
         "symfony/framework-bundle": "^6.4|^7.0|^8.0",
@@ -64,6 +64,9 @@
         "omnipack/admin": "The back office: the agenda per member, the CRUD screens, the dashboard widgets, the access log",
         "omnisense/omnistate": "A member read from their professional register (RPPS, later the CNB) through ProfessionalRegistryInterface",
         "omnipack/mailbox": "Messages to the office, with attachments kept in the vault"
+    },
+    "conflict": {
+        "omnipack/admin": "<2.2"
     },
     "autoload": {
         "psr-4": {
