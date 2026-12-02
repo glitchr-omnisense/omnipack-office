@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.1
+
+- The release of 3.1.0: the CI installs omnisense/omnistate (require-dev), whose professional model PHPStan reads.
+
 ## 3.1.0
 
 - The members' « Registry » is a page of its own (omnipack/admin 2.2's `#[CrudAction]`):
